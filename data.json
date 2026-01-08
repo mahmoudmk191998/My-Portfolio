@@ -1,0 +1,48 @@
+{
+    "skills": [
+        { "name": "React / Next.js", "icon": "layers", "level": "95%", "hex_color": "#00F2FF" },
+        { "name": "Node.js / Express", "icon": "server", "level": "90%", "hex_color": "#BC00FF" },
+        { "name": "TypeScript", "icon": "code-2", "level": "88%", "hex_color": "#3178C6" },
+        { "name": "PostgreSQL / Mongo", "icon": "database", "level": "85%", "hex_color": "#4DB33D" }
+    ],
+    "projects": [
+        {
+            "title": "منصة إيليت كارت",
+            "desc": "متجر إلكتروني متكامل يركز على السرعة وتجربة الشراء السلسة، مدعوم بنظام دفع Stripe ولوحة تحكم متقدمة.",
+            "tech": ["Next.js", "Stripe", "PostgreSQL"],
+            "image": "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800",
+            "accent": "#00F2FF",
+            "link": "#"
+        },
+        {
+            "title": "تطبيق تاسك مايند",
+            "desc": "منصة لإدارة المهام تعتمد على الذكاء الاصطناعي لتحليل سلوك المستخدم وجدولة الأولويات تلقائياً.",
+            "tech": ["OpenAI API", "React", "Node.js"],
+            "image": "https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&q=80&w=800",
+            "accent": "#BC00FF",
+            "link": "#"
+        },
+        {
+            "title": "نظام داتا فيجن",
+            "desc": "لوحة تحكم تفاعلية مخصصة لتحليل البيانات الضخمة وعرضها لحظياً باستخدام Socket.io.",
+            "tech": ["D3.js", "Socket.io", "Express"],
+            "image": "https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=800",
+            "accent": "#00F2FF",
+            "link": "#"
+        }
+    ],
+    "process": [
+        { "step": "01", "title": "التحليل", "desc": "فهم متطلبات العمل وتحليل الجمهور المستهدف وتحديد العقبات التقنية.", "icon": "search" },
+        { "step": "02", "title": "الهندسة", "desc": "تصميم هيكلية برمجية (Clean Architecture) تدعم القابلية للتوسع.", "icon": "settings" },
+        { "step": "03", "title": "التطوير", "desc": "كتابة كود نظيف ومختبر بدقة مع دمج أحدث التقنيات.", "icon": "terminal" },
+        { "step": "04", "title": "الانتشار", "desc": "تحسين الأداء والنشر النهائي مع مراقبة مستمرة.", "icon": "rocket" }
+    ],
+    "testimonials": [
+        { "name": "أحمد العتيبي", "role": "CEO TechStart", "feedback": "محمود مبرمج استثنائي، حول فكرتنا المعقدة إلى منتج واقعي في وقت قياسي." },
+        { "name": "سارة منصور", "role": "Project Manager", "feedback": "الاهتمام بالتفاصيل وجودة الكود هي أكثر ما يميز العمل مع محمود." }
+    ],
+    "faq": [
+        { "question": "ما هي اللغات البرمجية التي تتقنها؟", "answer": "أعمل بشكل أساسي مع JavaScript/TypeScript (React, Next.js, Node.js) بالإضافة إلى SQL و Python للذكاء الاصطناعي." },
+        { "question": "هل تقدم خدمات الصيانة بعد التسليم؟", "answer": "نعم، أقدم باقات دعم فني وصيانة دورية لضمان استقرار وأمان الأنظمة." }
+    ]
+}

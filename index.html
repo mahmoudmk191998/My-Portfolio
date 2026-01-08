@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <!-- SEO & Meta Tags -->
+    <title>محمود محمد | مهندس حلول رقمية ومطور برمجيات</title>
+    <meta name="description" content="محمود محمد، مهندس برمجيات متخصص في بناء تطبيقات الويب المتكاملة والحلول الرقمية المبتكرة. استكشف معرض أعمالي في تطوير الواجهات البرمجية والأنظمة المعقدة.">
+    <meta name="keywords" content="محمود محمد, مبرمج, مطور ويب, مهندس برمجيات, React, Node.js, Full-stack developer, Egypt programmer">
+    <meta name="author" content="Mahmoud Mohamed">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mahmoud-portfolio.dev/">
+    <meta property="og:title" content="محمود محمد | مهندس حلول رقمية ومطور برمجيات">
+    <meta property="og:description" content="نحول الأفكار إلى واقع رقمي مبهر عبر حلول برمجية متطورة وتصاميم عصرية.">
+    <meta property="og:image" content="https://r2-bucket.flowith.net/f/2f737c2adbb41347/mahmoud_mohamed_og_image_index_1%402752x1536.jpeg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="محمود محمد | مهندس حلول رقمية ومطور برمجيات">
+    <meta property="twitter:description" content="متخصص في بناء الأنظمة المعقدة والواجهات التفاعلية.">
+    <meta property="twitter:image" content="https://r2-bucket.flowith.net/f/2f737c2adbb41347/mahmoud_mohamed_og_image_index_1%402752x1536.jpeg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://r2-bucket.flowith.net/f/2ee552dcefef84a6/mm_cyber_neon_favicon_index_0%401024x1024.jpeg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-black': '#050505',
+                        'cyber-cyan': '#00F2FF',
+                        'electric-purple': '#BC00FF',
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-black text-white font-tajawal overflow-x-hidden relative w-full selection:bg-cyber-cyan/30">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyber-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-electric-purple/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-20 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div id="toast-container" class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-full max-w-[90vw] flex flex-col items-center gap-3"></div>
+
+    <!-- Audio Player -->
+    <div class="fixed bottom-6 left-6 z-[60] flex items-center gap-3">
+        <button id="audio-toggle" aria-label="تشغيل أو إيقاف الموسيقى الخلفية" title="Toggle Music" class="w-12 h-12 glass-card rounded-full flex items-center justify-center border-cyber-cyan/40 hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,242,255,0.2)]">
+            <i data-lucide="volume-2" id="audio-icon" class="text-cyber-cyan"></i>
+        </button>
+        <div id="audio-visualizer" class="flex gap-1 h-4 items-end opacity-0 transition-opacity" aria-hidden="true">
+            <div class="w-0.5 h-full bg-cyber-cyan bar"></div>
+            <div class="w-0.5 h-1/2 bg-cyber-cyan bar"></div>
+            <div class="w-0.5 h-3/4 bg-cyber-cyan bar"></div>
+            <div class="w-0.5 h-1/2 bg-cyber-cyan bar"></div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="fixed top-0 w-full z-50 px-4 md:px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center glass-card px-4 md:px-8 py-3 rounded-full relative">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyber-cyan to-electric-purple rounded-lg flex items-center justify-center font-bold text-xl tracking-tighter shadow-[0_0_15px_rgba(0,242,255,0.3)] font-mono">
+                        MM
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex gap-8 text-sm font-medium">
+                    <li><a href="#home" class="hover:text-cyber-cyan transition-colors">الرئيسية</a></li>
+                    <li><a href="#about" class="hover:text-cyber-cyan transition-colors">عني</a></li>
+                    <li><a href="#skills" class="hover:text-cyber-cyan transition-colors">المهارات</a></li>
+                    <li><a href="#projects" class="hover:text-cyber-cyan transition-colors">المنجزات</a></li>
+                    <li><a href="#contact" class="hover:text-cyber-cyan transition-colors">تواصل معي</a></li>
+                </ul>
+
+                <div class="flex items-center gap-4">
+                    <button id="download-cv-nav" aria-label="تحميل السيرة الذاتية بصيغة ملف" class="hidden md:flex items-center gap-2 px-5 py-2 glass-card rounded-full border-cyber-cyan/30 text-xs font-bold text-cyber-cyan hover:bg-cyber-cyan/10 transition-all">
+                        <i data-lucide="download" size="14"></i> تحميل CV
+                    </button>
+                    <!-- Mobile Button -->
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة الرئيسية" class="block md:hidden text-white p-2 focus:outline-none">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Overlay -->
+                <div id="mobile-menu" class="absolute top-20 left-0 w-full bg-deep-black/98 backdrop-blur-2xl rounded-3xl p-8 border border-white/10 hidden flex-col gap-6 text-center md:hidden shadow-2xl">
+                    <a href="#home" class="text-xl font-bold hover:text-cyber-cyan">الرئيسية</a>
+                    <a href="#about" class="text-xl font-bold hover:text-cyber-cyan">عني</a>
+                    <a href="#skills" class="text-xl font-bold hover:text-cyber-cyan">المهارات</a>
+                    <a href="#projects" class="text-xl font-bold hover:text-cyber-cyan">المنجزات</a>
+                    <a href="#contact" class="text-xl font-bold hover:text-cyber-cyan">تواصل معي</a>
+                    <button id="download-cv-mobile" aria-label="تحميل السيرة الذاتية من الجوال" class="mt-4 py-4 bg-cyber-cyan/10 rounded-2xl text-cyber-cyan font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="download"></i> تحميل السيرة الذاتية
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col lg:flex-row items-center justify-center pt-32 pb-20 relative px-6 max-w-7xl mx-auto gap-12 overflow-hidden">
+            <div class="flex-1 text-center lg:text-right space-y-8 hero-content z-10">
+                <div class="inline-block px-4 py-1.5 rounded-full glass-card border-cyber-cyan/30 text-cyber-cyan text-xs font-mono mb-4">
+                    &lt;Professional Solutions Engineer /&gt;
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight">
+                    محمود محمد <br>
+                    <span class="bg-gradient-to-r from-cyber-cyan to-electric-purple bg-clip-text text-transparent">مهندس حلول رقمية</span>
+                </h1>
+                <p class="text-xl lg:text-2xl text-white/70 max-w-2xl mx-auto lg:mx-0">
+                    نحول الأفكار إلى واقع رقمي مبهر عبر حلول برمجية متطورة وتصاميم عصرية. متخصص في بناء الأنظمة المعقدة والواجهات التفاعلية.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-8">
+                    <button id="cv-btn-hero" aria-label="تحميل السيرة الذاتية الآن" class="neon-pulse-btn px-8 py-4 bg-gradient-to-r from-cyber-cyan to-electric-purple rounded-xl font-bold hover:scale-105 transition-all shadow-[0_0_20px_rgba(0,242,255,0.2)] flex items-center gap-3 group">
+                        <i data-lucide="file-text" size="20" class="group-hover:rotate-12 transition-transform"></i> تحميل السيرة الذاتية
+                    </button>
+                    <a href="#projects" class="px-8 py-4 glass-card rounded-xl font-bold hover:bg-white/5 transition-colors border-white/10 flex items-center gap-2">
+                        <i data-lucide="layout-grid" size="20"></i> تصفح مشاريعي
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex-1 w-full h-[400px] lg:h-[600px] hero-3d relative">
+                <model-viewer 
+                    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                    alt="نموذج ثلاثي الأبعاد يعبر عن الإبداع البرمجي"
+                    auto-rotate 
+                    camera-controls 
+                    enable-pan
+                    shadow-intensity="2"
+                    exposure="1"
+                    class="w-full h-full floating-3d"
+                    interaction-prompt="none"
+                    disable-zoom
+                    touch-action="none">
+                </model-viewer>
+                <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-deep-black/20 via-transparent to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about" class="py-24 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative group reveal">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-cyber-cyan to-electric-purple rounded-3xl opacity-20 blur-2xl group-hover:opacity-40 transition-opacity"></div>
+                    <div class="relative glass-card p-2 rounded-3xl overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800" 
+                             alt="صورة شخصية للمهندس محمود محمد" 
+                             loading="lazy"
+                             class="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-1000">
+                    </div>
+                </div>
+                <div class="space-y-6 reveal">
+                    <h2 class="text-4xl font-bold flex items-center gap-4">
+                        من هو <span class="text-cyber-cyan font-mono">محمود؟</span>
+                    </h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-cyber-cyan to-electric-purple"></div>
+                    <p class="text-lg text-white/80 leading-relaxed">
+                        أنا مبرمج شغوف ببناء الأنظمة التي تجمع بين الجمال الفني والقوة البرمجية. بخبرة تمتد لسنوات في تطوير تطبيقات الويب والموبايل، أسعى دائماً لتقديم حلول خارج الصندوق.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="glass-card p-4 rounded-xl border-white/5">
+                            <span class="block text-cyber-cyan font-bold text-2xl font-mono">+50</span>
+                            <span class="text-sm text-white/40">مشروع مكتمل</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border-white/5">
+                            <span class="block text-electric-purple font-bold text-2xl font-mono">+3</span>
+                            <span class="text-sm text-white/40">سنوات خبرة</span>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <button id="cv-btn-about" aria-label="عرض تفاصيل السيرة الذاتية" class="flex items-center gap-2 px-6 py-3 glass-card rounded-xl border-white/10 text-white/80 hover:text-cyber-cyan transition-colors">
+                            <i data-lucide="download" size="18"></i> تفاصيل السيرة الذاتية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 px-6 relative bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-bold mb-4">المهارات التقنية</h2>
+                    <div class="w-20 h-1 bg-cyber-cyan mx-auto"></div>
+                    <p class="mt-6 text-white/60 font-mono text-sm uppercase tracking-widest">Stack Expertise</p>
+                </div>
+                <div id="skills-container" class="grid grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Development Process -->
+        <section id="process" class="py-24 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-4xl font-bold mb-4">منهجية التطوير</h2>
+                    <div class="w-20 h-1 bg-electric-purple mx-auto"></div>
+                    <p class="mt-6 text-white/60 font-mono text-sm uppercase tracking-widest">Workflow Pipeline</p>
+                </div>
+                <div id="process-timeline" class="relative space-y-12 before:absolute before:inset-0 before:ml-auto before:mr-auto md:before:w-1 before:bg-white/5 before:h-full"></div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 px-6 relative bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4 reveal">
+                    <div class="text-center md:text-right w-full">
+                        <h2 class="text-4xl font-bold mb-4">معرض المنجزات</h2>
+                        <div class="w-20 h-1 bg-electric-purple mx-auto md:mr-0 md:ml-auto"></div>
+                        <p class="mt-6 text-white/60 font-mono text-sm uppercase tracking-widest">Featured Creations</p>
+                    </div>
+                </div>
+                <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-bold mb-4">ماذا يقول العملاء</h2>
+                    <div class="w-20 h-1 bg-cyber-cyan mx-auto"></div>
+                    <p class="mt-6 text-white/60 font-mono text-sm uppercase tracking-widest">Client Feedback</p>
+                </div>
+                
+                <div class="carousel-container flex gap-8 overflow-x-auto pb-12 snap-x snap-mandatory" id="testimonials-container">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 px-6 relative bg-white/[0.01]">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-bold mb-4">الأسئلة الشائعة</h2>
+                    <div class="w-20 h-1 bg-electric-purple mx-auto"></div>
+                    <p class="mt-6 text-white/60 font-mono text-sm uppercase tracking-widest">Common Inquiries</p>
+                </div>
+                
+                <div id="faq-container" class="space-y-4">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-6 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto contact-reveal">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-cyber-cyan to-white bg-clip-text text-transparent">لنبني المستقبل الرقمي.. سطرًا بسطر</h2>
+                    <p class="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">هل لديك فكرة طموحة أو تحدٍ تقني معقد؟ أنا هنا لتحويل رؤيتك إلى برمجيات فائقة الأداء</p>
+                </div>
+
+                <div class="glass-card-high rounded-[2.5rem] p-6 md:p-16 border border-white/10 relative overflow-hidden">
+                    <div class="absolute -top-24 -left-24 w-64 h-64 bg-cyber-cyan/10 blur-[100px] pointer-events-none" aria-hidden="true"></div>
+                    <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-electric-purple/10 blur-[100px] pointer-events-none" aria-hidden="true"></div>
+
+                    <form id="contact-form" class="space-y-8 relative z-10" onsubmit="event.preventDefault()">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="form-group flex flex-col gap-3">
+                                <label for="contact-name" class="text-sm font-mono text-white/40 mr-2">الهوية المهنية</label>
+                                <input type="text" id="contact-name" name="name" placeholder="ما هو اسمك الموقر؟" class="cyber-input w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none transition-all duration-300" required>
+                            </div>
+                            <div class="form-group flex flex-col gap-3">
+                                <label for="contact-email" class="text-sm font-mono text-white/40 mr-2">نقطة الاتصال الرقمية</label>
+                                <input type="email" id="contact-email" name="email" placeholder="بريدك الإلكتروني" class="cyber-input w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none transition-all duration-300" required>
+                            </div>
+                        </div>
+                        <div class="form-group flex flex-col gap-3">
+                            <label for="contact-subject" class="text-sm font-mono text-white/40 mr-2">نطاق المشروع</label>
+                            <input type="text" id="contact-subject" name="subject" placeholder="عنوان موجز لمشروعك" class="cyber-input w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none transition-all duration-300">
+                        </div>
+                        <div class="form-group flex flex-col gap-3">
+                            <label for="contact-message" class="text-sm font-mono text-white/40 mr-2">الرؤية البرمجية</label>
+                            <textarea id="contact-message" name="message" placeholder="صف لي ملامح فكرتك التقنية..." rows="5" class="cyber-input w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none transition-all duration-300" required></textarea>
+                        </div>
+                        
+                        <div class="pt-4 flex justify-center">
+                            <button type="submit" id="contact-submit-btn" aria-label="إرسال طلب التواصل" class="neon-pulse-btn relative overflow-hidden px-12 py-5 bg-gradient-to-r from-cyber-cyan to-electric-purple rounded-2xl font-bold text-lg transition-all group">
+                                <span class="relative z-10">إرسال الرسالة البرمجية</span>
+                                <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" aria-hidden="true"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 px-6 bg-deep-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+            
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-cyber-cyan to-electric-purple rounded-xl flex items-center justify-center font-bold text-2xl shadow-lg">MM</div>
+                    <span class="text-xl font-bold tracking-widest font-mono uppercase">Mahmoud Mohamed</span>
+                </div>
+                <p class="text-white/40 text-sm max-w-xs text-center md:text-right">هندسة الحلول الرقمية بأعلى معايير الجودة والأداء لتمكين الشركات من الريادة التقنية.</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-6">
+                <nav aria-label="روابط سريعة">
+                    <ul class="flex gap-8 text-sm font-medium text-white/60">
+                        <li><a href="#home" class="hover:text-cyber-cyan transition-colors">الرئيسية</a></li>
+                        <li><a href="#projects" class="hover:text-cyber-cyan transition-colors">المنجزات</a></li>
+                        <li><a href="#skills" class="hover:text-cyber-cyan transition-colors">الخبرات</a></li>
+                        <li><a href="#contact" class="hover:text-cyber-cyan transition-colors">تواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="flex gap-4">
+                    <a href="https://github.com/mahmoud-mohamed" target="_blank" rel="noopener noreferrer" aria-label="رابط حساب جيت هب" class="w-12 h-12 glass-card flex items-center justify-center rounded-2xl hover:text-white hover:bg-[#333] transition-all duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="github" size="20"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mahmoud-mohamed" target="_blank" rel="noopener noreferrer" aria-label="رابط حساب لينكد إن" class="w-12 h-12 glass-card flex items-center justify-center rounded-2xl hover:text-white hover:bg-[#0077b5] transition-all duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="linkedin" size="20"></i>
+                    </a>
+                    <a href="mailto:mahmoud.dev@example.com" aria-label="إرسال بريد إلكتروني" class="w-12 h-12 glass-card flex items-center justify-center rounded-2xl hover:text-white hover:bg-cyber-cyan/20 border border-white/10 transition-all duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="mail" size="20"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <div class="text-white/40 text-[10px] font-mono mb-2 uppercase tracking-widest">Tech Stack Signature</div>
+                <div class="px-4 py-2 bg-white/5 border border-white/5 rounded-full text-xs font-mono text-cyber-cyan">
+                    Next.js 15 | GSAP | TypeScript | Tailwind CSS
+                </div>
+                <p class="text-white/30 text-xs mt-6">جميع الحقوق محفوظة © 2026 محمود محمد</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
